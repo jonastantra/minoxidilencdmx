@@ -224,6 +224,75 @@ export const editorialGuides = [
       ["¿La prueba del cloro confirma que contiene 5%?", "No. Una reacción casera no cuantifica el principio activo ni descarta contaminantes. No hagas esa mezcla."],
       ["¿La FDA o COFEPRIS avalan esta tienda?", "Citar sus materiales de seguridad no significa que avalen al vendedor o sus productos. Cualquier registro o autorización debe comprobarse en la fuente oficial para el producto exacto."]
     ]
+  },
+  {
+    path: "/guias/para-que-sirve-el-minoxidil/",
+    topic: "para-que-sirve",
+    dateModified: "2026-12-04",
+    title: "¿Para qué sirve el minoxidil? Lo que sí hace y lo que no",
+    description: "Explicación directa de John Barbas: para qué sirve el minoxidil tópico, en qué casos se usa y qué no puede hacer por tu barba o tu cabello.",
+    image: "/assets/images/aplicacion-de-minoxidil-en-el-cuero-cabelludo-1024x585.jpg",
+    summary: "El minoxidil tópico sirve para apoyar el crecimiento en ciertos tipos de pérdida de cabello y, con constancia, en la barba. No es magia, no actúa en días y no sirve para todo tipo de caída.",
+    video: { id: "7431309126828936454", title: "¿Para qué sirve el minoxidil? John lo explica con la caja en la mano", uploadDate: "2024-11-03" },
+    sections: [
+      ["La respuesta corta, sin vueltas", "El minoxidil es un medicamento tópico que ayuda a estimular el folículo. Su uso aprobado es para cierto tipo de pérdida de cabello en el cuero cabelludo, y en la práctica mucha gente lo usa también para rellenar huecos de barba. Lo que hace es apoyar al folículo que todavía está vivo; donde ya no hay folículo, no va a inventar pelo nuevo."],
+      ["Para qué sí sirve", "Sirve como tratamiento continuo: se aplica sobre la piel, dos veces al día según la presentación, y su trabajo se mide en meses. En la barba ayuda a que vello fino se vaya engrosando en las zonas con huecos; en el cabello, a sostener y mejorar la densidad en la zona donde se aplica. La clave no es el producto milagro, es la constancia."],
+      ["Para qué no sirve", "No sirve para una caída repentina, para placas sin cabello, para problemas de tiroides, de nutrición o de piel inflamada. Tampoco sirve si lo usas una semana sí y dos no. Y no es un cosmético: es un medicamento, con etiqueta, indicaciones y efectos que hay que respetar."],
+      ["Las presentaciones que manejamos", "En la tienda trabajamos el Kirkland líquido y en espuma al 5%, y el bálsamo Maximus al 20% pensado para barba. No son intercambiables a ciegas: cada uno tiene su forma de aplicación y su tipo de piel ideal. Si no sabes cuál te conviene, pregúntanos por WhatsApp antes de comprar; preferimos venderte el correcto que venderte dos veces."],
+      ["El error más común", "Comprar el producto y esperar a ver qué pasa sin rutina. El minoxidil se evalúa con fotos mensuales, misma luz y mismo ángulo, no mirándote al espejo cada mañana. Quien lo entiende así, llega a los seis meses; quien espera resultados en quince días, lo abandona y dice que no sirve."]
+    ],
+    faqs: [
+      ["¿El minoxidil sirve para la barba?", "Se usa con frecuencia para barba aunque la indicación de la etiqueta es el cuero cabelludo. Puede apoyar el engrosamiento del vello en zonas con folículo activo; no crea folículos donde no los hay."],
+      ["¿En cuánto tiempo se nota para qué sirve?", "Los primeros cambios suelen evaluarse entre el mes 2 y el 3 de uso constante. El tratamiento de referencia es de al menos 6 meses."],
+      ["¿Sirve cualquier minoxidil?", "Importa la concentración, la presentación y que el producto sea original y esté vigente. Revisa etiqueta, lote y caducidad antes de aplicarte nada."],
+      ["¿Puedo usarlo si mi caída es de nacimiento o por una cicatriz?", "Donde no hay folículo —cicatrices, por ejemplo— el minoxidil no tiene sobre qué trabajar. Esos casos se valoran con un dermatólogo."]
+    ]
+  },
+  {
+    path: "/guias/minoxidil-funciona-o-es-mentira/",
+    topic: "funciona",
+    dateModified: "2026-12-04",
+    title: "¿El minoxidil funciona o es mentira? Mi respuesta honesta",
+    description: "John Barbas responde la pregunta de siempre: si el minoxidil funciona, por qué a unos sí y a otros no, y qué separa un resultado real de una decepción.",
+    image: "/assets/images/resultados-del-uso-de-minoxidil-1024x585.jpg",
+    summary: "Funciona, pero no como lo pintan los anuncios: funciona con meses de constancia, en folículos vivos y con expectativas reales. La mentira no es el producto, es la promesa rápida.",
+    video: { id: "7431316592169946373", title: "¿El minoxidil funciona o es mentira?", uploadDate: "2024-11-03" },
+    sections: [
+      ["Mi respuesta en una línea", "Sí funciona, y lo digo después de años de venderlo y de ver clientes de todo tipo: los que llegan a los seis meses presumiendo barba y los que lo dejaron a las tres semanas diciendo que era mentira. La diferencia casi nunca es el frasco; es el tiempo y la constancia."],
+      ["Por qué a unos les funciona y a otros no", "Cada persona responde distinto: influye la genética, la zona, la edad del problema y si el folículo sigue activo. También influye algo más simple: mucha gente lo aplica mal, lo suspende en la etapa de shedding o espera en un mes lo que el tratamiento da en cuatro. Juzgar el minoxidil a los 20 días es como juzgar un gimnasio a la semana."],
+      ["Lo que sí te puedo prometer y lo que no", "No te prometo resultados en una fecha ni una barba de revista: eso sería mentirte. Lo que sí te digo es cómo se evalúa de verdad: foto inicial, aplicaciones diarias según la etiqueta, foto mensual con la misma luz, y revisión seria al mes 3 y al mes 6. Con ese método, el producto demuestra solo si funciona para ti."],
+      ["Señales de que vas por buen camino", "Vello fino nuevo en los bordes de la zona, vello que se va oscureciendo y engrosando, y huecos que se cierran poco a poco. No son cambios de una semana a otra: son cambios de foto a foto, mes con mes."],
+      ["Cuánto cuesta hacerlo bien", "Hacerlo bien no es comprar el frasco más caro, es no interrumpir el tratamiento. En la tienda en línea de Maximus Inc los precios de temporada vigentes hasta el 6 de enero son: 1 bálsamo $790, 2 bálsamos $1,190, Kit de 3 con tónico $1,490 y Pack de 6 con tónico $1,890, con envío gratis desde $599. Para Kirkland, confirma presentación y precio vigente por WhatsApp, porque la existencia se mueve."]
+    ],
+    faqs: [
+      ["¿Entonces por qué hay gente que dice que es mentira?", "Porque lo usaron poco tiempo, de forma irregular o en zonas sin folículo activo. También hay productos pirata en el mercado: si el frasco no era original, la conclusión sobre el minoxidil tampoco es válida."],
+      ["¿El shedding significa que no está funcionando?", "No necesariamente. Una caída temporal al inicio es algo que algunas personas describen; lo explicamos en la guía de resultados y shedding. Si la caída es en parches o con inflamación, eso ya es tema de dermatólogo."],
+      ["¿Funciona igual el Kirkland que el bálsamo?", "Son presentaciones y concentraciones distintas pensadas para usos distintos. El activo es minoxidil en ambos; la elección depende de la zona, tu piel y tu rutina."],
+      ["¿Cómo sé si a mí me va a funcionar?", "No hay prueba previa que lo garantice. La forma honesta de saberlo es un ciclo completo y bien hecho, con registro fotográfico. Por eso insistimos en los 6 meses."]
+    ]
+  },
+  {
+    path: "/guias/que-pasa-si-dejo-de-usar-minoxidil/",
+    topic: "suspender",
+    dateModified: "2026-12-04",
+    title: "¿Se pierden los resultados si dejas de usar minoxidil?",
+    description: "Qué pasa cuando suspendes el minoxidil antes de tiempo y cuándo el vello ganado se mantiene: la explicación que John da en sus videos, sin adornos.",
+    image: "/assets/images/aplicacion-adecuada-de-minoxidil.jpg",
+    summary: "Depende de cuánto lleves. El vello nuevo que aún no madura puede caerse si suspendes pronto; el que completó su ciclo de al menos 6 meses tiene mucha mejor oportunidad de quedarse.",
+    video: null,
+    sections: [
+      ["La pregunta que más me hacen", "En los comentarios de mis videos esta es la duda número uno: «John, ¿y si lo dejo, se me cae todo?». La respuesta honesta tiene dos partes, porque no es lo mismo dejarlo al mes que dejarlo después de un tratamiento completo."],
+      ["Si lo dejas antes de tiempo", "El vello que el minoxidil ayudó a nacer todavía es vello joven, fino y dependiente del estímulo. Si suspendes en los primeros meses, ese vello nuevo que aún no se ha vuelto grueso y terminal puede caerse. No es que el producto te haga daño: es que el proceso quedó a la mitad."],
+      ["Si completas tu tratamiento", "Cuando el vello ya maduró —se engrosó y completó su ciclo con al menos 6 meses continuos de uso— tiene mucha mejor oportunidad de mantenerse. Por eso recomiendo pensar el minoxidil como un ciclo completo desde el día uno, no como un experimento de dos semanas."],
+      ["En el cabello la historia es distinta", "En la pérdida hereditaria del cuero cabelludo, el efecto del minoxidil depende del uso continuo: al suspenderlo, el cabello que se había recuperado suele perderse de nuevo con el tiempo. No lo digo para asustarte, lo digo para que decidas con la información completa antes de empezar."],
+      ["Cómo suspender sin tirar tu avance", "Si por irritación o por indicación médica tienes que pausar, anota fecha, producto y motivo, y consúltalo. Si tu decisión es terminar, hazlo sabiendo en qué mes vas y qué tan maduro está tu vello: esa diferencia define qué se queda y qué no."]
+    ],
+    faqs: [
+      ["¿Se cae todo lo ganado si lo dejo?", "No todo ni de inmediato. Lo más frágil es el vello reciente que aún no madura; el vello que completó su ciclo tiene mejor permanencia, sobre todo en barba."],
+      ["¿Cuánto es «antes de tiempo»?", "Como referencia práctica usamos 6 meses continuos: antes de eso, el tratamiento se considera incompleto para evaluar permanencia."],
+      ["¿Puedo bajar a una aplicación al día para mantener?", "Cualquier cambio de frecuencia debe seguir la etiqueta de tu producto y, si hay dudas, una orientación profesional. No improvises esquemas que nadie te validó."],
+      ["¿Si lo retomo, recupero lo perdido?", "Retomar puede volver a estimular la zona si el folículo sigue activo, pero no hay garantía de recuperar exactamente el mismo avance. La constancia desde el inicio siempre rinde más."]
+    ]
   }
 ];
 
@@ -244,5 +313,8 @@ export const editorialSources = {
   comparativa: [medline, fdaSolution, fdaFoam],
   compra: [counterfeit, cofepris],
   diagnostico: [aad, medline],
-  autenticidad: [counterfeit, cofepris]
+  autenticidad: [counterfeit, cofepris],
+  "para-que-sirve": [medline, fdaSolution],
+  funciona: [medline, aad],
+  suspender: [medline, aad]
 };

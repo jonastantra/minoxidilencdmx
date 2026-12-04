@@ -499,14 +499,13 @@ function layout(data, page) {
       <span>🕒 <strong>Horario:</strong> Martes a sábado · 12:30 a 4:30 pm</span>
     </div>
   </div>
-  <div class="bf-promo" id="bf-promo-strip">
+  <div class="bf-promo" id="season-promo-strip">
     <span class="bf-spark s1" aria-hidden="true">✦</span>
     <span class="bf-spark s2" aria-hidden="true">✦</span>
     <span class="bf-spark s3" aria-hidden="true">✦</span>
     <span class="bf-spark s4" aria-hidden="true">✦</span>
-    <a class="bf-promo-link" href="https://maximus-inc.com.mx/products/1-balsamo-de-minoxidil-al-20-4-oz-crecimiento-de-barba-y-bigote-extra-fuerte-cierra-huecos?variant=47619198222498&utm_source=minoxidilencdmx&utm_medium=banner_top&utm_campaign=bf_doble" target="_blank" rel="noopener"><strong>Black Friday en tienda en línea Maximus Inc:</strong> Bálsamo Minoxidil 20% — Paga 2, llévate 4 ($1,099) · Paga 3, llévate 6 + Tónico GRATIS ($1,299) · Envío gratis →</a>
+    <a class="bf-promo-link" href="https://maximus-inc.com.mx/products/1-balsamo-de-minoxidil-al-20-4-oz-crecimiento-de-barba-y-bigote-extra-fuerte-cierra-huecos?variant=47619198222498&utm_source=minoxidilencdmx&utm_medium=banner_top&utm_campaign=temporada_2026" target="_blank" rel="noopener"><strong>Precios de temporada hasta el 6 de enero:</strong> Pack 6 bálsamos + Tónico GRATIS ($1,890) · 1 bálsamo $790 · Envío gratis desde $599 →</a>
   </div>
-  <script>(function(){var el=document.getElementById('bf-promo-strip');if(el&&Date.now()>=Date.UTC(2026,11,1,6,0,0)){el.style.display='none';}})();</script>
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="/">
@@ -576,6 +575,20 @@ function layout(data, page) {
     <span class="wa-float-text">¿Dudas? Escríbenos</span>
   </a>
   <script src="/assets/site.js?v=${SITE_RELEASE}" defer></script>
+  <!-- Medición de clics (Poly, 4-dic-2026): eventos al dataLayer de GTM-5HCGBGWL (whatsapp_click / comprar_click). -->
+  <script>
+  (function(){
+    window.dataLayer = window.dataLayer || [];
+    document.addEventListener('click', function(e){
+      var a = e.target.closest ? e.target.closest('a') : null;
+      if(!a || !a.href) return;
+      var name = null;
+      if(a.href.indexOf('wa.me/') !== -1 || a.href.indexOf('api.whatsapp.com') !== -1) name = 'whatsapp_click';
+      else if(a.href.indexOf('maximus-inc.com.mx') !== -1) name = 'comprar_click';
+      if(name) window.dataLayer.push({event: name, link_url: a.href, link_text: (a.textContent || '').trim().slice(0, 80), page_path: location.pathname});
+    }, true);
+  })();
+  </script>
 </body>
 </html>`;
 }
@@ -1262,7 +1275,7 @@ const guideJourneys = [
   {
     title: "Quiero empezar bien",
     description: "Entiende qué hace el minoxidil, cómo se aplica y qué señales no debes ignorar.",
-    topics: ["fundamentos", "aplicacion", "seguridad"]
+    topics: ["fundamentos", "para-que-sirve", "aplicacion", "seguridad"]
   },
   {
     title: "Quiero elegir una opción",
@@ -1272,7 +1285,7 @@ const guideJourneys = [
   {
     title: "Quiero evaluar mi caso",
     description: "Aprende a medir cambios y reconoce cuándo conviene consultar dermatología.",
-    topics: ["resultados", "diagnostico"]
+    topics: ["resultados", "funciona", "suspender", "diagnostico"]
   },
   {
     title: "Quiero comprar en CDMX",
@@ -1493,6 +1506,12 @@ function guidePage(guide, data) {
             </figure>
           ` : ""}
 
+          ${guide.video ? `
+            <div class="article-video-embed" style="max-width:340px;margin:0 auto 24px;aspect-ratio:9/16;">
+              <iframe src="https://www.tiktok.com/embed/v2/${guide.video.id}" title="${escapeHtml(guide.video.title || guide.title)}" style="width:100%;height:100%;border:0;border-radius:12px;" allowfullscreen scrolling="no" allow="encrypted-media;" loading="lazy"></iframe>
+            </div>
+          ` : ""}
+
           <p class="editorial-meta">Información general de la tienda · Actualizada el ${formatDate(guide.dateModified)}. No es una consulta médica.</p>
           <nav class="guide-toc" aria-label="En esta guía"><strong>En esta guía</strong>${guide.sections.map(([title],i)=>`<a href="#seccion-${i+1}">${escapeHtml(title)}</a>`).join("")}</nav>
           <div class="article-prose">
@@ -1543,7 +1562,7 @@ function guidePage(guide, data) {
                 <strong>${escapeHtml(previousGuide.title)}</strong>
               </a>
             ` : `<span class="guide-sequence-spacer" aria-hidden="true"></span>`}
-            <a class="guide-sequence-index" href="/blog/">Ver las 10 guías</a>
+            <a class="guide-sequence-index" href="/blog/">Ver las ${guidedReadingOrder.length} guías</a>
             ${nextGuide ? `
               <a class="guide-sequence-link guide-sequence-next" href="${nextGuide.path}">
                 <span>Siguiente guía →</span>
@@ -1606,7 +1625,18 @@ function guidePage(guide, data) {
         { name: "Blog", path: "/blog/" },
         { name: guide.title, path: guide.path }
       ]),
-      faqSchema(guide.faqs)
+      faqSchema(guide.faqs),
+      guide.video ? {
+        "@type": "VideoObject",
+        name: guide.video.title || guide.title,
+        description: guide.description,
+        uploadDate: guide.video.uploadDate,
+        embedUrl: `https://www.tiktok.com/embed/v2/${guide.video.id}`,
+        contentUrl: `https://www.tiktok.com/@john_barbas/video/${guide.video.id}`,
+        thumbnailUrl: guide.image ? `${SITE_URL}${guide.image}` : `${SITE_URL}/assets/images/og-minoxidil-todo-mexico.png`,
+        publisher: { "@id": `${SITE_URL}/#localbusiness` },
+        inLanguage: "es-MX"
+      } : null
     ].filter(Boolean),
     body
   });
