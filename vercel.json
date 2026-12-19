@@ -5,6 +5,34 @@
   "trailingSlash": true,
   "headers": [
     {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "minoxidilencdmx.vercel.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
       "source": "/assets/(.*)",
       "headers": [
         {
@@ -35,6 +63,53 @@
         }
       ],
       "destination": "https://www.minoxidilencdmx.com/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "minoxidilencdmx.vercel.app"
+        }
+      ],
+      "destination": "https://www.minoxidilencdmx.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "minoxidilencdmx.vercel.app"
+        }
+      ],
+      "destination": "https://www.minoxidilencdmx.com/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/tienda-plaza-guelatao/",
+      "destination": "/sucursales-y-entregas/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sucursal-/",
+      "destination": "/sucursales-y-entregas/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sucursal-",
+      "destination": "/sucursales-y-entregas/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/barba/page/8/",
+      "destination": "/categoria-producto/barba-y-bigote/",
+      "statusCode": 301
+    },
+    {
+      "source": "/etiqueta-producto/minoxidil-ads-barba-y-cabell/",
+      "destination": "/categoria-producto/barba-y-bigote/crecimiento-de-barba/",
       "statusCode": 301
     },
     {

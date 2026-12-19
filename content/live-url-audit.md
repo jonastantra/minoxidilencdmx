@@ -1,10 +1,10 @@
 # Auditoria de URLs vivas de WordPress
 
-Generado: 2026-11-10T20:59:09.140Z
+Generado: 2026-12-19T15:28:35.392Z
 Sitemaps revisados desde: https://www.minoxidilencdmx.com/sitemap.xml
 
-- URLs vivas detectadas: 87
-- Cubiertas por pagina estatica: 87
+- URLs vivas detectadas: 90
+- Cubiertas por pagina estatica: 90
 - Cubiertas por redireccion 301: 0
 - Pendientes sin ruta exacta ni redireccion: 0
 

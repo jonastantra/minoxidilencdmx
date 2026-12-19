@@ -8,8 +8,8 @@ const ROOT = process.cwd();
 const DATA_FILE = path.join(ROOT, "content", "site-data.json");
 const DIST = path.join(ROOT, "dist");
 const SITE_URL = "https://www.minoxidilencdmx.com";
-const SITE_RELEASE_DATE = "2026-11-10";
-const SITE_RELEASE = "cdmx-20261110-01";
+const SITE_RELEASE_DATE = "2026-12-19";
+const SITE_RELEASE = "cdmx-20261219-01";
 const GTM_ID = "GTM-5HCGBGWL";
 const META_PIXEL_ID = "1103563572544229";
 const BUSINESS_WHATSAPP_PHONE = "525569380408";
@@ -420,11 +420,14 @@ function isoDate(date) {
 }
 
 function metaText(value = "", limit = 160) {
-  const plain = stripTags(value);
+  const plain = stripTags(value).replace(/\bBarbba\b/gi, "Barba").replace(/\s*[|–—-]\s*$/, "").trim();
   if (plain.length <= limit) return plain;
   const candidate = plain.slice(0, limit + 1);
   const lastSpace = candidate.lastIndexOf(" ");
-  return candidate.slice(0, lastSpace > limit * 0.7 ? lastSpace : limit).trim();
+  return candidate
+    .slice(0, lastSpace > limit * 0.7 ? lastSpace : limit)
+    .replace(/\s*[|–—.,;:-]\s*$/, "")
+    .trim();
 }
 
 function imageExists(src = "") {
@@ -439,11 +442,19 @@ function productImage(product, data) {
 }
 
 function layout(data, page) {
-  const pageTitle = page.seoTitle || page.title || data.siteTitle;
-  const alreadyBranded = normalizeText(pageTitle).includes("minoxidil en cdmx");
-  const titleCandidate = page.path === "/"
-    ? "Minoxidil en CDMX | Kirkland Original y Tienda en Plaza Guelatao"
-    : pageTitle.length > 45 || alreadyBranded ? pageTitle : `${pageTitle} | Minoxidil en CDMX`;
+  const rawPageTitle = (page.seoTitle || page.title || data.siteTitle)
+    .replace(/\bBarbba\b/gi, "Barba")
+    .replace(/\s*[|–—-]\s*$/, "")
+    .trim();
+  const alreadyBranded = normalizeText(rawPageTitle).includes("minoxidil en cdmx");
+  let titleCandidate;
+  if (page.path === "/") {
+    titleCandidate = "Minoxidil Kirkland Original en CDMX | Tienda Plaza Guelatao";
+  } else if (alreadyBranded || rawPageTitle.length > 48) {
+    titleCandidate = rawPageTitle;
+  } else {
+    titleCandidate = `${rawPageTitle} | Minoxidil en CDMX`;
+  }
   const title = metaText(titleCandidate, 70);
   const description = metaText(page.description || data.description);
   const image = page.image || data.products[0]?.image || "";
@@ -861,7 +872,7 @@ function homePage(data) {
     <div class="mc-hero-copy"><span class="mc-eyebrow">PLAZA GUELATAO · CIUDAD DE MÉXICO</span>
       <h1>Minoxidil en CDMX.<br><em>Compra con información.</em></h1>
       <p>Explora minoxidil Kirkland y productos para el cuidado de barba y cabello. Consulta la presentación que buscas y acuerda tu visita a nuestra tienda. ¿Lo buscas para la barba? Empieza por la <a href="/guias/minoxidil-para-barba/">guía de minoxidil para barba</a> y la <a href="/categoria-producto/barba-y-bigote/crecimiento-de-barba/">categoría de crecimiento de barba</a>.</p>
-      <div class="hero-ctas"><a class="btn btn-primary" href="/shop/">Explorar catálogo <span aria-hidden="true">↗</span></a><a class="btn btn-dark" href="${whatsappLink(data,'Quiero consultar una presentación y agendar mi visita a Plaza Guelatao')}">Consultar por WhatsApp</a></div>
+      <div class="hero-ctas"><a class="btn btn-gold" href="/shop/">Explorar catálogo <span aria-hidden="true">↗</span></a><a class="btn btn-primary" href="${whatsappLink(data,'Quiero consultar una presentación y agendar mi visita a Plaza Guelatao')}">Consultar por WhatsApp</a></div>
       <div class="mc-proof"><span>Tienda física · Local 76, Pasillo 5</span><span>Martes a sábado · Entregas bajo cita</span></div>
     </div>
     <div class="mc-hero-media"><span class="mc-eyebrow">CONOCE LAS PRESENTACIONES</span><a href="/producto/minoxidil-6-meses-kirkland-liquido-5-2/"><img class="mc-hero-product" src="/assets/images/6-meses.jpg" width="600" height="600" alt="Presentación de minoxidil Kirkland líquido del catálogo" loading="eager" fetchpriority="high"></a><p>Presentación, etiqueta y disponibilidad.<br><strong>Antes de comprar, confirma los detalles.</strong></p></div>
@@ -878,10 +889,10 @@ function homePage(data) {
     <div class="product-grid">${featured.map(p=>productCard(p,data)).join('')}</div>
     <p class="mc-mini-note">Los precios del catálogo deben confirmarse antes del pago. La disponibilidad y el costo de envío se acuerdan por WhatsApp; no hay pago contra entrega.</p>
   </div></section>
-  <section class="section mc-visit" id="sucursales"><div class="container mc-visit-grid"><div><span class="mc-eyebrow">CERCA DE METRO GUELATAO</span><h2>Nos vemos en<br>Plaza Guelatao.</h2><p>Local 76 · Pasillo 5<br>Colonia Juan Escutia, Ciudad de México.</p><p>Sobre Calzada Ignacio Zaragoza, en el límite de Iztapalapa con Nezahualcóyotl y a unos pasos del Metro Guelatao. Atención de martes a sábado, de 12:30 a 4:30 pm. Confirma tu visita para revisar existencia y recibir indicaciones de llegada.</p><a class="btn btn-primary" href="/sucursales-y-entregas/">Cómo llegar a la tienda ↗</a></div><div class="sidebar-box"><h3>Tu compra, paso a paso.</h3><ol><li>Elige una presentación del catálogo.</li><li>Confirma precio vigente y disponibilidad por WhatsApp.</li><li>Acuerda recogida, entrega bajo cita o envío.</li></ol><a class="btn btn-dark" href="${whatsappLink(data,'Quiero confirmar una visita al Local 76, Pasillo 5 de Plaza Guelatao')}">Agendar una visita</a><p class="mc-mini-note">Para envíos, comparte tu código postal y consulta costo y plazo antes de pagar.</p></div></div></section>
+  <section class="section mc-visit" id="sucursales"><div class="container mc-visit-grid"><div><span class="mc-eyebrow">CERCA DE METRO GUELATAO</span><h2>Nos vemos en<br>Plaza Guelatao.</h2><p>Local 76 · Pasillo 5<br>Colonia Juan Escutia, Ciudad de México.</p><p>Sobre Calzada Ignacio Zaragoza, en el límite de Iztapalapa con Nezahualcóyotl y a unos pasos del Metro Guelatao. Atención de martes a sábado, de 12:30 a 4:30 pm. Confirma tu visita para revisar existencia y recibir indicaciones de llegada.</p><a class="btn btn-outline" href="/sucursales-y-entregas/">Cómo llegar a la tienda ↗</a></div><div class="sidebar-box"><h3>Tu compra, paso a paso.</h3><ol><li>Elige una presentación del catálogo.</li><li>Confirma precio vigente y disponibilidad por WhatsApp.</li><li>Acuerda recogida, entrega bajo cita o envío.</li></ol><a class="btn btn-primary" href="${whatsappLink(data,'Quiero confirmar una visita al Local 76, Pasillo 5 de Plaza Guelatao')}">Agendar una visita</a><p class="mc-mini-note">Para envíos, comparte tu código postal y consulta costo y plazo antes de pagar.</p></div></div></section>
   <section class="section"><div class="container"><div class="mc-section-head"><div><span class="mc-eyebrow">INFORMACIÓN SIN MITOS</span><h2>Lee primero. Decide mejor.</h2></div><a class="btn btn-outline" href="/blog/">Todas las guías ↗</a></div><div class="blog-grid">${editorialGuides.filter(g=>['autenticidad','aplicacion','seguridad'].includes(g.topic)).map(g=>guideCard(g,data)).join('')}</div><p class="mc-mini-note">También en las guías: <a href="/guias/minoxidil-para-barba/">minoxidil para barba, explicado sin promesas</a> · <a href="/guias/minoxidil-topico/">Kirkland frente a genéricos y otras marcas: qué cambia y qué no</a></p></div></section>
   <section class="section section-faq"><div class="container faq-container"><span class="mc-eyebrow">ANTES DE TU VISITA</span><h2>Lo que conviene saber.</h2><div class="faq-list">${faqs.map(([q,a])=>`<details class="faq-item"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>`;
-  return layout(data,{title:'Minoxidil en CDMX | Kirkland Original y Tienda en Plaza Guelatao',path:'/',description:'Tienda de minoxidil en CDMX (no es Costco): Kirkland original líquido y en espuma, bálsamos Maximus y cuidado de barba. Plaza Guelatao y envíos a México.',schema:[faqSchema(faqs)].filter(Boolean),bodyClass:'home-page',body});
+  return layout(data,{title:'Minoxidil Kirkland Original en CDMX | Tienda Plaza Guelatao',path:'/',description:'Compra minoxidil Kirkland 5% original en CDMX (líquido y espuma), kits y bálsamos Maximus. Recoge en Plaza Guelatao o recibe envío a todo México. Pide por WhatsApp.',schema:[faqSchema(faqs)].filter(Boolean),bodyClass:'home-page',body});
 }
 
 function shopPage(data) {
@@ -1368,8 +1379,8 @@ function blogPage(data) {
         <div class="final-cta-box">
           <h2>¿Tienes una duda específica sobre tu caso?</h2>
           <p>Escríbenos por WhatsApp con tu duda sobre presentaciones, etiquetas o compra en CDMX. Te orientamos sobre el catálogo sin compromiso; las decisiones de uso y dosis corresponden a tu profesional de salud.</p>
-          <a class="btn btn-gold btn-large" href="${whatsappLink(data, "Hola, tengo dudas sobre mi caso para usar Minoxidil")}">
-            💬 Consultar por WhatsApp
+          <a class="btn btn-primary btn-large" href="${whatsappLink(data, "Hola, tengo dudas sobre mi caso para usar Minoxidil")}">
+            Consultar por WhatsApp
           </a>
         </div>
       </div>
@@ -3548,7 +3559,7 @@ async function main() {
   console.log("Optimizando imágenes...");
   await optimizeImageAssets();
 
-  await writeFile(path.join(DIST, "assets", "site.css"), (css+"\n"+designCss+"\n.mc-wordmark{display:flex;flex-direction:column;font-size:21px;line-height:1.1;letter-spacing:.08em;font-weight:850;color:inherit}.mc-wordmark span{font-size:11px;letter-spacing:.25em;margin-top:5px}.mc-hero-copy em{font-style:normal;color:#685326}.guide-toc{padding:1.3rem;border:1px solid #ddd3c0;border-radius:12px;margin-bottom:2rem;background:#faf8f2}.guide-toc a{display:block;padding:.35rem 0}.article-prose section{scroll-margin-top:110px}.editorial-meta{font-size:.9rem;color:#555;padding:1rem 0}.product-price-note{font-size:.85rem;color:#555}.bf-promo{position:relative;overflow:hidden;background:linear-gradient(120deg,#7f1d1d,#991b1b 55%,#7f1d1d);color:#fff;text-align:center;padding:9px 16px;font-size:15px;line-height:1.45}.bf-promo-link{color:#fff;text-decoration:none}.bf-promo-link:hover{text-decoration:underline}.bf-promo .bf-spark{position:absolute;color:#fde68a;pointer-events:none;animation:bfTwinkle 2.6s ease-in-out infinite alternate}.bf-promo .bf-spark.s1{top:3px;left:10%;font-size:10px}.bf-promo .bf-spark.s2{top:4px;right:12%;font-size:8px;animation-delay:.7s}.bf-promo .bf-spark.s3{bottom:3px;left:26%;font-size:8px;animation-delay:1.3s}.bf-promo .bf-spark.s4{bottom:4px;right:28%;font-size:9px;animation-delay:1.9s}@keyframes bfTwinkle{from{opacity:.25;transform:scale(.7) rotate(0deg)}to{opacity:1;transform:scale(1.15) rotate(20deg)}}@media (prefers-reduced-motion:reduce){.bf-promo .bf-spark{animation:none;opacity:.65}}").trim(), "utf8");
+  await writeFile(path.join(DIST, "assets", "site.css"), (css + "\n" + designCss).trim(), "utf8");
   await writeFile(path.join(DIST, "assets", "site.js"), js.trim(), "utf8");
   await writeFile(path.join(DIST, ".nojekyll"), "", "utf8");
 
@@ -3632,18 +3643,40 @@ async function main() {
     outputDirectory: "dist",
     cleanUrls: true,
     trailingSlash: true,
-    headers: [{
-      source: "/assets/(.*)",
-      headers: [{ key: "Cache-Control", value: "public, max-age=86400, must-revalidate" }]
-    }],
+    headers: [
+      {
+        source: "/(.*)",
+        has: [{ type: "host", value: "minoxidilencdmx.vercel.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]
+      },
+      {
+        source: "/(.*)",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" }
+        ]
+      },
+      {
+        source: "/assets/(.*)",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, must-revalidate" }]
+      }
+    ],
     redirects: [
-      {source:"/",has:[{type:"host",value:"minoxidilencdmx.com"}],destination:`${SITE_URL}/`,statusCode:301},
-      {source:"/:path*",has:[{type:"host",value:"minoxidilencdmx.com"}],destination:`${SITE_URL}/:path*`,statusCode:301},
+      { source: "/", has: [{ type: "host", value: "minoxidilencdmx.com" }], destination: `${SITE_URL}/`, statusCode: 301 },
+      { source: "/:path*", has: [{ type: "host", value: "minoxidilencdmx.com" }], destination: `${SITE_URL}/:path*`, statusCode: 301 },
+      { source: "/", has: [{ type: "host", value: "minoxidilencdmx.vercel.app" }], destination: `${SITE_URL}/`, statusCode: 301 },
+      { source: "/:path*", has: [{ type: "host", value: "minoxidilencdmx.vercel.app" }], destination: `${SITE_URL}/:path*`, statusCode: 301 },
+      { source: "/tienda-plaza-guelatao/", destination: "/sucursales-y-entregas/", statusCode: 301 },
+      { source: "/sucursal-/", destination: "/sucursales-y-entregas/", statusCode: 301 },
+      { source: "/sucursal-", destination: "/sucursales-y-entregas/", statusCode: 301 },
+      { source: "/category/barba/page/8/", destination: "/categoria-producto/barba-y-bigote/", statusCode: 301 },
+      { source: "/etiqueta-producto/minoxidil-ads-barba-y-cabell/", destination: "/categoria-producto/barba-y-bigote/crecimiento-de-barba/", statusCode: 301 },
       ...redirects.slice(0, 1020).map((rule) => ({
-      source: rule.from,
-      destination: rule.to,
-      statusCode: 301
-    }))]
+        source: rule.from,
+        destination: rule.to,
+        statusCode: 301
+      }))
+    ]
   };
   await writeFile(path.join(DIST, "vercel.json"), `${JSON.stringify(vercel, null, 2)}\n`, "utf8");
   await writeFile(path.join(ROOT, "vercel.json"), `${JSON.stringify(vercel, null, 2)}\n`, "utf8");
