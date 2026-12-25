@@ -515,7 +515,7 @@ function layout(data, page) {
     <span class="bf-spark s2" aria-hidden="true">✦</span>
     <span class="bf-spark s3" aria-hidden="true">✦</span>
     <span class="bf-spark s4" aria-hidden="true">✦</span>
-    <a class="bf-promo-link" href="https://maximus-inc.com.mx/products/1-balsamo-de-minoxidil-al-20-4-oz-crecimiento-de-barba-y-bigote-extra-fuerte-cierra-huecos?variant=47619198222498&utm_source=minoxidilencdmx&utm_medium=banner_top&utm_campaign=temporada_2026" target="_blank" rel="noopener"><strong>Solo hoy 24 de diciembre: 1 bálsamo $749 y tónico gratis con 2 bálsamos.</strong> Precios de temporada hasta el 6 de enero: Pack 6 bálsamos + Tónico GRATIS ($1,390) · Envío gratis desde $599 →</a>
+    <a class="bf-promo-link" href="https://maximus-inc.com.mx/products/1-balsamo-de-minoxidil-al-20-4-oz-crecimiento-de-barba-y-bigote-extra-fuerte-cierra-huecos?variant=47619198222498&utm_source=minoxidilencdmx&utm_medium=banner_top&utm_campaign=temporada_2026" target="_blank" rel="noopener"><strong>Precios de temporada hasta el 6 de enero:</strong> Pack 6 bálsamos + Tónico GRATIS ($1,390) · 1 bálsamo $790 · Envío gratis desde $599 →</a>
   </div>
   <header class="site-header">
     <div class="container nav-wrap">
