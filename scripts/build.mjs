@@ -515,7 +515,7 @@ function layout(data, page) {
     <span class="bf-spark s2" aria-hidden="true">✦</span>
     <span class="bf-spark s3" aria-hidden="true">✦</span>
     <span class="bf-spark s4" aria-hidden="true">✦</span>
-    <a class="bf-promo-link" href="https://maximus-inc.com.mx/products/balsamo-minoxidil-20-para-barba-y-bigote?variant=51203026354338&utm_source=minoxidilencdmx&utm_medium=banner_top&utm_campaign=temporada_2026" target="_blank" rel="noopener"><strong>Solo hoy 31 de diciembre:</strong> 1 bálsamo $749 y tónico gratis en el de 2 · Pack 6 bálsamos + Tónico GRATIS ($1,390) · Envío gratis desde $599 →</a>
+    <a class="bf-promo-link" href="https://maximus-inc.com.mx/products/balsamo-minoxidil-20-para-barba-y-bigote?variant=51203026354338&utm_source=minoxidilencdmx&utm_medium=banner_top&utm_campaign=temporada_2026" target="_blank" rel="noopener"><strong>Precios de temporada hasta el 6 de enero:</strong> Pack 6 bálsamos + Tónico GRATIS ($1,390) · 1 bálsamo $790 · Envío gratis desde $599 →</a>
   </div>
   <header class="site-header">
     <div class="container nav-wrap">
